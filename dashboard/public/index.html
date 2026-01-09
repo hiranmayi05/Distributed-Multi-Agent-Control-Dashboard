@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen">
+            <div class="login-container">
+                <h1>🎛️ Agent Dashboard</h1>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <div id="login-error" class="error-message"></div>
+                </form>
+                <div class="demo-info">
+                    <p><strong>Demo Credentials:</strong></p>
+                    <p>admin / admin123</p>
+                    <p>user1 / user123</p>
+                    <p>user2 / user123</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div id="dashboard-screen" class="screen hidden">
+            <header class="dashboard-header">
+                <h1>🎛️ Agent Dashboard</h1>
+                <div class="user-info">
+                    <span id="current-user"></span>
+                    <button id="logout-btn" class="btn btn-secondary">Logout</button>
+                </div>
+            </header>
+
+            <main class="dashboard-main">
+                <div class="stats-bar">
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-modules">0</div>
+                        <div class="stat-label">Total Modules</div>
+                    </div>
+                    <div class="stat-card online">
+                        <div class="stat-value" id="online-modules">0</div>
+                        <div class="stat-label">Online</div>
+                    </div>
+                    <div class="stat-card offline">
+                        <div class="stat-value" id="offline-modules">0</div>
+                        <div class="stat-label">Offline</div>
+                    </div>
+                </div>
+
+                <div class="modules-container">
+                    <div class="modules-header">
+                        <h2>Connected Modules</h2>
+                        <button id="refresh-btn" class="btn btn-secondary">🔄 Refresh</button>
+                    </div>
+                    <div id="modules-list" class="modules-list">
+                        <div class="empty-state">No modules connected yet</div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Module</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="edit-module-id">Module ID</label>
+                    <input type="text" id="edit-module-id" disabled>
+                </div>
+                <div class="form-group">
+                    <label for="edit-env1">ENV1</label>
+                    <input type="text" id="edit-env1" placeholder="Enter ENV1 value">
+                </div>
+                <div class="form-group">
+                    <label for="edit-env2">ENV2</label>
+                    <input type="text" id="edit-env2" placeholder="Enter ENV2 value">
+                </div>
+                <div id="edit-error" class="error-message"></div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-changes-btn" class="btn btn-primary">Save Changes</button>
+                <button id="cancel-edit-btn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
